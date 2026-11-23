@@ -1,7 +1,7 @@
 ---
 title: Copyright for Artists
 date: 2023-05-23T21:59:41
-lastmod: 2026-11-23T06:38:31-04:00
+lastmod: 2026-11-23T06:41:37-04:00
 ---
 
 ## Public Domain Cases
@@ -129,6 +129,7 @@ Plagiarism is not just something that you learn not to do in school, it really h
 
 ### Copyright Articles
 
+- [‘Brutal’: thousands of T-shirt designs stolen and listed on Temu, Sydney label claims](https://www.theguardian.com/australia-news/2026/sep/18/ai-copyright-t-shirt-designs-stolen-temu-sydney-clothing-label-lonely-kids-club)
 - [Influencer responds to lawsuit claiming she copied another creator’s ‘aesthetic'](https://www.nbcnews.com/tech/tiktoker-lawsuit-copyright-claims-alyssa-sheil-sydney-nicole-gifford-rcna165407)
 - [MrBeast’s lost at sea video hit with copyright claim over unlicensed animation - Dexerto](https://www.dexerto.com/entertainment/mrbeasts-lost-at-sea-video-hit-with-copyright-claim-over-unlicensed-animation-2254667/)
 - [Disney's Pixar sued by artist over alleged stolen art in 'Onward' movie - Business Insider](https://www.businessinsider.com/disney-pixar-onward-movie-san-francisco-art-unicorn-van-2020-2)
