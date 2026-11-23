@@ -1,7 +1,7 @@
 ---
 title: Copyright for Artists
 date: 2023-05-23T21:59:41
-lastmod: 2026-10-10T13:13:55-04:00
+lastmod: 2026-11-23T06:38:31-04:00
 ---
 
 ## Public Domain Cases
@@ -23,6 +23,10 @@ An example of this is when, B.J. Novak, an actor from the sitcom _The Office_ ha
 [CAA Interview with Suzanne Preston Blier on Fair Use](http://www.collegeart.org/news/2020/05/19/suzanne-preston-blier-on-code-of-best-practices-and-fair-use/) - Used images of Picasso's Demoiselles in a book and relied on fair use rather than image rights permissions.
 
 [Picasso images French vs US Court rulings](https://www.courthousenews.com/wp-content/uploads/2019/09/Picasso-ruling.pdf) French courts found that the use of the photographs of Picasso's work was infringing but US courts said that it was fair use.
+
+### Artist Copyright Tools
+
+[Lonely Kids Club Copied Products Report Tool](https://lonelykidsclub.com/blogs/blog/how-to-report-copied-products-on-temu) - After dealing with many listings for unauthorized product copies online, Lonely Kids Club shared their methods so other artists could benefit from their workflows.
 
 ## What Is Not Protected by Copyright?
 
