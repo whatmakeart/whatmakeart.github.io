@@ -1,7 +1,7 @@
 ---
 title: 15.02 Virtual Production Final Project Assignment
 date: 2026-12-02T12:00:00-04:00
-lastmod: 2026-12-02T11:52:56-04:00
+lastmod: 2026-12-02T11:54:30-04:00
 ---
 
 ## Assignment Deliverables
@@ -42,15 +42,13 @@ The three individual progress reports and the final individual edit are the basi
 
 Watch your edit from beginning to end. Check that a viewer can follow the action or visual development. Trim distracting pauses, replace temporary storyboard images or “missing shot” titles, and make the ending intentional. Simple cuts are enough when they communicate the idea.
 
-Use your own sequence and make your own editing decisions. Shared footage and feedback are welcome.
-
 #### 2. Check Sound
 
 - Add the dialogue, effects, ambience, or music the sequence needs. Dialogue is optional.
 - Listen with headphones and, if available, speakers. Keep important sounds audible and music low enough that it does not cover them.
 - Lower clips that distort or reach the red clipping indicator. Use short audio fades if a cut makes an unwanted click or abrupt jump.
 
-Build on your earlier sound exercises. You do not need a complex mix or a separate audio application.
+Build on your earlier sound exercises.
 
 #### 3. Make Basic Image Adjustments
 
@@ -60,7 +58,7 @@ Advanced grading, masks, tracking, and visual effects are optional. If an effect
 
 #### 4. Add Credits
 
-Include your name, collaborators, and the sources of outside assets, music, and sound. Longer links and source details can go in the brief Canvas production note. Keep screen credits readable. Use material you created or have permission to use.
+Include your name, collaborators, and the sources of outside assets, music, and sound. Longer links and source details can go in the brief production note. Keep screen credits readable. Only use material you created or have permission to use.
 
 #### 5. Export and Check
 
