@@ -1,7 +1,7 @@
 ---
 title: 15.02 Virtual Production Final Project Assignment
 date: 2026-12-02T12:00:00-04:00
-lastmod: 2026-12-02T15:21:59-04:00
+lastmod: 2026-12-02T15:24:24-04:00
 ---
 
 ## Assignment Deliverables
@@ -38,7 +38,7 @@ The three individual progress reports and the final individual edit are the basi
 
 ## RED R3D Raw Video Footage Import
 
-RED R3D Raw video needs to be imported into [Adobe Premiere](../../../../video/adobe-premiere-pro/adobe-premiere.md) with the Media Browser. If you drag the clips directly into the Premiere Project Window, it will not work.
+RED R3D Raw video needs to be imported into [Adobe Premiere](../../../../video/adobe-premiere-pro/adobe-premiere.md) with the Media Browser. If you drag the clips directly into the Premiere Project Window, it will not work. Refer to the RED Camera Documentation on the [KOMODO - Recommended R3D Workflow for Adobe Premiere Pro](https://support.reddigitalcinema.com/hc/en-us/articles/360059576833-KOMODO-Recommended-R3D-Workflow-for-Adobe-Premiere-Pro).
 
 1. Create a folder on your computer `Video Project Folder` _You can label it anything you want_
 2. Download the complete folder of RED Raw Footage and save it in your `Video Project Folder`.
