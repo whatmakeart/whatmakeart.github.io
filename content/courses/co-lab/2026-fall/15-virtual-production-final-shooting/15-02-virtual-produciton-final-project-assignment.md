@@ -1,7 +1,7 @@
 ---
 title: 15.02 Virtual Production Final Project Assignment
 date: 2026-12-02T12:00:00-04:00
-lastmod: 2026-12-02T11:54:30-04:00
+lastmod: 2026-12-02T15:19:26-04:00
 ---
 
 ## Assignment Deliverables
@@ -36,7 +36,35 @@ Collaboration is encouraged throughout planning and production. You may share sc
 
 The three individual progress reports and the final individual edit are the basis for assessing your personal contribution, learning, and decisions within the collaborative production.
 
-### Finishing Workflow
+## RED R3D Raw Video Footage Import
+
+RED R3D Raw video needs to be imported into Adobe Premier with the Media Browser.
+
+1. Create a folder on your computer `Video Project Folder` _You can label it anything you want_
+2. Download the complete folder of RED Raw Footage and save it in your `Video Project Folder`.
+   - Keep the RED Raw clips in their original folders
+   - Do not rename the files
+3. Open Adobe Premier and Create a new Premiere Project.
+4. Save the Premier project file with the extension `.proj` in your `Video Project Folder`.
+5. In Premiere go to Window → Media Browser or Press Shift + 8
+6. In the Media Browser, navigate to your `Video Project Folder` that has the RED R3D folders you downloaded earlier.
+   - You should see thumbnails of the footage in the Media Browser.
+7. Select the clips and click Import.
+8. The clips will now show in the Project Window in Adobe Premiere.
+9. Drag the clips from the Project Window into the Timeline to create a sequence for editing.
+
+## RED R3D Color Adjustment
+
+RED R3D raw video footage will look flat in Premiere unless you change the way the video color is transformed.
+
+1. In the top menu in Premiere, go to Sequence → Sequence Settings ...
+2. In Sequence Settings, click on the Color Management tab
+3. Change Color setup to `Wide Gamut (Tone Mapped)`
+4. Make Output Color Space set to `Rec 709` _This should be the default setting._
+5. Premiere should automatically adjust the color of the RED R3D footage to Rec 709. If it does not and your footage looks flat then go to the Color Management in the Color Workspace.
+6. Make sure Use Media Color Space: is set to `Red Log3G10/Wide Gamut`
+
+### Editing Workflow
 
 #### 1. Finish the Sequence
 
@@ -80,7 +108,7 @@ For a refresher, use the export tutorial in the [earlier footage editing exercis
 | Shot framing, performance, props, and lighting                       | 40     |
 | Editing decisions, shot selection, structure, pacing, and continuity | 40     |
 | Sound, color,and technical finish                                    | 40     |
-| Contribution note                                                    | 20     |
+| Production note                                                      | 20     |
 | Collaborator and source credits                                      | 20     |
 
 </div>
