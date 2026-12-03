@@ -1,7 +1,7 @@
 ---
 title: 15.02 Virtual Production Final Project Assignment
 date: 2026-12-02T12:00:00-04:00
-lastmod: 2026-12-02T15:24:24-04:00
+lastmod: 2026-12-03T07:51:25-04:00
 ---
 
 ## Assignment Deliverables
@@ -40,7 +40,9 @@ The three individual progress reports and the final individual edit are the basi
 
 RED R3D Raw video needs to be imported into [Adobe Premiere](../../../../video/adobe-premiere-pro/adobe-premiere.md) with the Media Browser. If you drag the clips directly into the Premiere Project Window, it will not work. Refer to the RED Camera Documentation on the [KOMODO - Recommended R3D Workflow for Adobe Premiere Pro](https://support.reddigitalcinema.com/hc/en-us/articles/360059576833-KOMODO-Recommended-R3D-Workflow-for-Adobe-Premiere-Pro).
 
-1. Create a folder on your computer `Video Project Folder` _You can label it anything you want_
+[Import RED R3D Raw Video Adobe Premiere](../../../../video/adobe-premiere-pro/import-red-r3d-raw-video-adobe-premiere.md)
+
+1. Create a folder on your computer `Video Project Folder` _You can label the folder anything you want_
 2. Download the complete folder of RED Raw Footage and save it in your `Video Project Folder`.
    - Keep the RED Raw clips in their original folders
    - Do not rename the files
@@ -63,6 +65,10 @@ RED R3D raw video footage will look flat in Premiere unless you change the way t
 4. Make Output Color Space set to `Rec 709` _This should be the default setting._
 5. Premiere should automatically adjust the color of the RED R3D footage to Rec 709. If it does not and your footage looks flat then go to the Color Management in the Color Workspace.
 6. Make sure Use Media Color Space: is set to `Red Log3G10/Wide Gamut`
+
+### Alternative MP4 Workflow
+
+If for some reason you are unable to download the RED R3D raw video clips, you can use the batch exported
 
 ### Editing Workflow
 
@@ -96,8 +102,6 @@ Include your name, collaborators, and the sources of outside assets, music, and 
 4. Open the exported file outside the editing application and watch it all the way through with sound. Check for missing images, placeholders, accidental black frames, cut-off titles, and sound problems.
 5. Submit the video and your brief production notes in Canvas before the December 9 critique begins. Keep your editing project, media, and a backup.
 
-For a refresher, use the export tutorial in the [earlier footage editing exercise](../03-make-the-illusion/03-06-edit-virtual-production-footage-and-add-sound-effects-assignment.md).
-
 ## Grading Rubric
 
 <div class="responsive-table-markdown">
@@ -110,5 +114,74 @@ For a refresher, use the export tutorial in the [earlier footage editing exercis
 | Sound, color,and technical finish                                    | 40     |
 | Production note                                                      | 20     |
 | Collaborator and source credits                                      | 20     |
+
+</div>
+
+## Assignment Resources
+
+<div class="video-grid">
+
+<div class="video-card">
+
+[Import RED R3D Raw Video Adobe Premiere](../../../../video/adobe-premiere-pro/import-red-r3d-raw-video-adobe-premiere.md)
+
+<div class="iframe-16-9-container">
+<iframe class="youTubeIframe" width="560" height="315" src="https://www.youtube.com/embed/N_rhhp3TP7Y?rel=0" title="Photogrammetry with Adobe Substance 3D Sampler" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="video-card">
+
+[How to Import Video Into Premiere Pro](https://youtu.be/kpsxbwX0Mps)
+
+<div class="iframe-16-9-container">
+<iframe class="youTubeIframe" width="560" height="315" src="https://www.youtube.com/embed/kpsxbwX0Mps?rel=0" title="Photogrammetry with Adobe Substance 3D Sampler" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="video-card">
+
+[Create a Sequence in Premiere](https://youtu.be/XuG9Ta6Ze1I)
+
+<div class="iframe-16-9-container">
+<iframe class="youTubeIframe" width="560" height="315" src="https://www.youtube.com/embed/XuG9Ta6Ze1I?rel=0" title="Photogrammetry with Adobe Substance 3D Sampler" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="video-card">
+
+[Trim and Edit Clips in Timeline](https://youtu.be/UhFn-LHRD1g)
+
+<div class="iframe-16-9-container">
+<iframe class="youTubeIframe" width="560" height="315" src="https://www.youtube.com/embed/UhFn-LHRD1g?rel=0" title="Photogrammetry with Adobe Substance 3D Sampler" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="video-card">
+
+[How to Export Video from Premiere](https://youtu.be/O5KaEQGW0CQ)
+
+<div class="iframe-16-9-container">
+<iframe class="youTubeIframe" width="560" height="315" src="https://www.youtube.com/embed/O5KaEQGW0CQ?rel=0" title="Photogrammetry with Adobe Substance 3D Sampler" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="video-card">
+
+[How to Use Keyframes in Adobe Premiere Pro to Zoom and Pan](https://youtu.be/B6MPRzztqjY)
+
+<div class="iframe-16-9-container">
+<iframe class="youTubeIframe" width="560" height="315" src="https://www.youtube.com/embed/B6MPRzztqjY?rel=0" title="Photogrammetry with Adobe Substance 3D Sampler" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="video-card">
+
+[Adobe Audition: Create a New Audio File, Set Sample Rate, and Save Properly](https://youtu.be/o70n1NHDz8s)
+
+<div class="iframe-16-9-container">
+<iframe class="youTubeIframe" width="560" height="315" src="https://www.youtube.com/embed/o70n1NHDz8s?rel=0" title="Photogrammetry with Adobe Substance 3D Sampler" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+</div>
 
 </div>
