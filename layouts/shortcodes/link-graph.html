@@ -1,0 +1,15 @@
+{{- $script := resources.Get "js/link-graph.js" | js.Build (dict "minify" true) | fingerprint -}}
+{{- $style := resources.Get "css/link-graph.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+<div class="link-graph" data-graph-url="{{ "linkgraph.json" | relURL }}">
+  <div class="link-graph__canvas" aria-hidden="true"></div>
+  <p class="link-graph__status" role="status">Loading the page graph...</p>
+  <label for="link-graph-search">Search connected pages</label>
+  <input id="link-graph-search" class="form-control" type="search" placeholder="Search page titles" autocomplete="off" disabled>
+  <ul class="link-graph__results" aria-label="Matching pages"></ul>
+  <noscript>
+    <style>.link-graph__canvas, .link-graph__status, .link-graph label, #link-graph-search { display: none; }</style>
+    <p>The interactive graph requires JavaScript. Use the site navigation to browse pages instead.</p>
+  </noscript>
+</div>
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>

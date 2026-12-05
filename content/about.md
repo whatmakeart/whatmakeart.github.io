@@ -12,6 +12,12 @@ What? Make Art aims to share knowledge about the creative process and how to go 
 
 Just the tutorials about making art. Visit on [YouTube](https://www.youtube.com/channel/UCmGXH-jy0o2CuhqtpxbaQgA).
 
+## Explore the art wiki
+
+This graph shows links between published pages. Drag the graph to move around, scroll or pinch to zoom, and select a node to visit a page. Use the search below to find pages without using the graph.
+
+{{< link-graph >}}
+
 ## Whatmakeart Open Making Wiki Project Introduction
 
 This is a conceptual work in progress exploring better ways to exchange information, concepts and skills about artistic making with students, artists and the public. The primary audience are enrolled students in college art courses but limiting the resource to this audience would stifle growth, creativity and innovation. Therefore the goal is the engage and collaborate with the world.

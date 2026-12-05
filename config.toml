@@ -45,8 +45,14 @@ baseName  = "linkindex"
 isPlainText = true
 notAlternative = true
 
+[outputFormats.LinkGraph]
+mediaType = "application/json"
+baseName = "linkgraph"
+isPlainText = true
+notAlternative = true
+
 [outputs]
-home = ["LinkIndex", "HTML", "RSS"]
+home = ["LinkIndex", "LinkGraph", "HTML", "RSS"]
 
 
 [frontmatter]
@@ -99,6 +105,10 @@ weight = 60
   [[module.mounts]]
     source = "content"
     target = "content"   # normal content
+
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
 
   [[module.mounts]]
     source = "content"

@@ -1,0 +1,44 @@
+{{- $pages := where site.Pages "Kind" "in" (slice "page" "section") -}}
+{{- $index := newScratch -}}
+{{- $index.Set "pages" dict -}}
+{{- $index.Set "connected" dict -}}
+{{- range $pages -}}
+  {{- $index.SetInMap "pages" (strings.TrimSuffix "/" .RelPermalink) .RelPermalink -}}
+{{- end -}}
+{{- $known := $index.Get "pages" -}}
+{"links":[
+{{- $first := true -}}
+{{- range $page := $pages -}}
+  {{- $source := strings.TrimSuffix "/" $page.RelPermalink -}}
+  {{- $seen := newScratch -}}
+  {{- $seen.Set "targets" dict -}}
+  {{- range findRE `href="[^"]+"` $page.Content -}}
+    {{- $href := . | strings.TrimPrefix `href="` | strings.TrimSuffix `"` | htmlUnescape -}}
+    {{- if strings.HasPrefix $href site.BaseURL -}}
+      {{- $href = strings.TrimPrefix site.BaseURL $href | relURL -}}
+    {{- end -}}
+    {{- if and (strings.HasPrefix $href "/") (not (strings.HasPrefix $href "//")) -}}
+      {{- $target := index (strings.Split $href "#") 0 -}}
+      {{- $target = index (strings.Split $target "?") 0 | strings.TrimSuffix "/" -}}
+      {{- if and (isset $known $target) (ne $source $target) (not (isset ($seen.Get "targets") $target)) -}}
+        {{- $seen.SetInMap "targets" $target true -}}
+        {{- $index.SetInMap "connected" $source true -}}
+        {{- $index.SetInMap "connected" $target true -}}
+        {{- if not $first }},{{ end -}}
+        {{- dict "source" $page.RelPermalink "target" (index $known $target) | jsonify | safeJS -}}
+        {{- $first = false -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+],"nodes":[
+{{- $first = true -}}
+{{- $connected := $index.Get "connected" -}}
+{{- range $pages -}}
+  {{- if isset $connected (strings.TrimSuffix "/" .RelPermalink) -}}
+    {{- if not $first }},{{ end -}}
+    {{- dict "id" .RelPermalink "name" (.Title | plainify | htmlUnescape) "group" .Section | jsonify | safeJS -}}
+    {{- $first = false -}}
+  {{- end -}}
+{{- end -}}
+]}
