@@ -1,0 +1,4 @@
+{{- $script := resources.Get "js/link-graph.js" | js.Build (dict "minify" true) | fingerprint -}}
+{{- $style := resources.Get "css/link-graph.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>

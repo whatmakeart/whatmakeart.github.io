@@ -4,6 +4,31 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, copyFileSync, writeFileSy
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
+import { localLinkData } from "../assets/js/local-link-data.mjs";
+
+test("local graph includes both directions but not neighboring pages' other links", () => {
+  const data = {
+    nodes: ["a", "b", "c", "d"].map((id) => ({ id, name: id })),
+    links: [
+      { source: "a", target: "b" },
+      { source: "c", target: "a" },
+      { source: "a", target: "c" },
+      { source: "b", target: "d" }
+    ]
+  };
+  const local = localLinkData(data, "a", "A");
+  assert.deepEqual(local.nodes.map((node) => node.id), ["a", "b", "c"]);
+  assert.deepEqual(local.links, data.links.slice(0, 3));
+  local.links[0].source = { id: "a" };
+  assert.equal(data.links[0].source, "a");
+});
+
+test("local graph retains the current page when it has no connections", () => {
+  assert.deepEqual(localLinkData({ nodes: [], links: [] }, "/alone/", "Alone"), {
+    nodes: [{ id: "/alone/", name: "Alone" }],
+    links: []
+  });
+});
 
 test("Hugo graph includes unique internal links and connected pages", () => {
   const dir = mkdtempSync(join(tmpdir(), "hugo-link-graph-"));

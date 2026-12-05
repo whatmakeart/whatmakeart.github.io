@@ -9,3 +9,6 @@ sections. Hugo generates `linkgraph.json` from rendered content during the build
 only connected pages are included. Run `npm ci` before building so Hugo can
 bundle the graph renderer. The graph data and script load only on the About page.
 Run `node --test tests/link-graph.test.mjs` to check graph generation (requires Hugo).
+Wiki and course pages and sections also show a local graph of incoming and
+outgoing content links beside the table of contents. The same graph data is
+fetched when the graph comes into view; links can also be browsed as a list.

@@ -1,6 +1,4 @@
-{{- $script := resources.Get "js/link-graph.js" | js.Build (dict "minify" true) | fingerprint -}}
-{{- $style := resources.Get "css/link-graph.css" | minify | fingerprint -}}
-<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+{{- partial "link-graph-assets.html" .Page -}}
 <div class="link-graph" data-graph-url="{{ "linkgraph.json" | relURL }}">
   <div class="link-graph__canvas" aria-hidden="true"></div>
   <p class="link-graph__status" role="status">Loading the page graph...</p>
@@ -12,4 +10,3 @@
     <p>The interactive graph requires JavaScript. Use the site navigation to browse pages instead.</p>
   </noscript>
 </div>
-<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
