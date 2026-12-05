@@ -16,7 +16,7 @@ test("local graph includes both directions but not neighboring pages' other link
       { source: "b", target: "d" }
     ]
   };
-  const local = localLinkData(data, "a", "A");
+  const local = localLinkData(data, "a", "A", "video");
   assert.deepEqual(local.nodes.map((node) => node.id), ["a", "b", "c"]);
   assert.deepEqual(local.links, data.links.slice(0, 3));
   local.links[0].source = { id: "a" };
@@ -24,10 +24,46 @@ test("local graph includes both directions but not neighboring pages' other link
 });
 
 test("local graph retains the current page when it has no connections", () => {
-  assert.deepEqual(localLinkData({ nodes: [], links: [] }, "/alone/", "Alone"), {
+  assert.deepEqual(localLinkData({ nodes: [], links: [] }, "/alone/", "Alone", ""), {
     nodes: [{ id: "/alone/", name: "Alone" }],
     links: []
   });
+});
+
+test("non-course local graphs omit course connections in both directions", () => {
+  const data = {
+    nodes: [
+      { id: "/wiki/video/", name: "Video", group: "video" },
+      { id: "/wiki/courses/", name: "Courses", group: "courses" },
+      { id: "/wiki/courses/lesson/", name: "Lesson", group: "courses" },
+      { id: "/wiki/video/courses/", name: "Other", group: "video" }
+    ],
+    links: [
+      { source: "/wiki/video/", target: "/wiki/courses/" },
+      { source: "/wiki/courses/lesson/", target: "/wiki/video/" },
+      { source: "/wiki/video/courses/", target: "/wiki/video/" }
+    ]
+  };
+  const local = localLinkData(data, "/wiki/video/", "Video", "video");
+  assert.deepEqual(local.nodes.map((node) => node.id), ["/wiki/video/", "/wiki/video/courses/"]);
+  assert.deepEqual(local.links, [data.links[2]]);
+});
+
+test("course local graphs retain course and non-course connections", () => {
+  const data = {
+    nodes: [
+      { id: "/wiki/courses/", name: "Courses", group: "courses" },
+      { id: "/wiki/courses/lesson/", name: "Lesson", group: "courses" },
+      { id: "/wiki/video/", name: "Video", group: "video" }
+    ],
+    links: [
+      { source: "/wiki/courses/", target: "/wiki/courses/lesson/" },
+      { source: "/wiki/video/", target: "/wiki/courses/" }
+    ]
+  };
+  const local = localLinkData(data, "/wiki/courses/", "Courses", "courses");
+  assert.deepEqual(local.nodes.map((node) => node.id), data.nodes.map((node) => node.id));
+  assert.deepEqual(local.links, data.links);
 });
 
 test("Hugo graph includes unique internal links and connected pages", () => {

@@ -77,7 +77,7 @@ function renderLocalGraph(container, data) {
   const canvas = container.querySelector(".local-link-graph__canvas");
   const status = container.querySelector(".local-link-graph__status");
   const pageId = container.dataset.pageId;
-  const local = localLinkData(data, pageId, container.dataset.pageTitle);
+  const local = localLinkData(data, pageId, container.dataset.pageTitle, container.dataset.pageSection);
   const nodesById = new Map(local.nodes.map((node) => [node.id, node]));
   const incoming = local.links.filter((link) => link.target === pageId);
   const outgoing = local.links.filter((link) => link.source === pageId);
