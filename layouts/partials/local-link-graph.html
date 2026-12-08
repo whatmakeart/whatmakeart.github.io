@@ -1,11 +1,22 @@
 {{- if not (.HasShortcode "link-graph") -}}
   {{- partial "link-graph-assets.html" . -}}
 {{- end -}}
-<section class="local-link-graph" data-graph-url="{{ "linkgraph.json" | relURL }}" data-page-id="{{ .RelPermalink }}" data-page-title="{{ .Title | plainify | htmlUnescape }}" data-page-section="{{ .Section }}">
+<section
+  class="local-link-graph"
+  data-graph-url="{{ "linkgraph.json" | relURL }}"
+  data-page-id="{{ .RelPermalink }}"
+  data-page-title="{{ .Title | plainify | htmlUnescape }}"
+  data-page-section="{{ .Section }}"
+>
   <h2 class="h6">Page connections</h2>
   <div class="local-link-graph__canvas" aria-hidden="true"></div>
-  <p class="local-link-graph__status small" role="status">Loading page connections...</p>
-  <p class="small">Content links only.{{ if ne .Section "courses" }} Course connections are omitted.{{ end }} Gold is this page; arrows point to linked pages. Select a node to visit it.</p>
+  <p class="local-link-graph__status small" role="status">
+    Loading page connections...
+  </p>
+  <p class="small">
+    {{ if ne .Section "courses" }}{{ end }} Gold is this page; arrows point to
+    linked pages. Select a node to visit it.
+  </p>
   <details class="local-link-graph__links" hidden>
     <summary>Browse connections as links</summary>
     <strong>Links to this page</strong>
@@ -14,7 +25,13 @@
     <ul class="local-link-graph__outgoing"></ul>
   </details>
   <noscript>
-    <style>.local-link-graph__canvas, .local-link-graph__status, .local-link-graph > .small { display: none; }</style>
+    <style>
+      .local-link-graph__canvas,
+      .local-link-graph__status,
+      .local-link-graph > .small {
+        display: none;
+      }
+    </style>
     <p>Page connections require JavaScript.</p>
   </noscript>
 </section>
