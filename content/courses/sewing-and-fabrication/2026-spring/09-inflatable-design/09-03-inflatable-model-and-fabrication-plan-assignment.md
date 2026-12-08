@@ -1,7 +1,7 @@
 ---
 title: 09.03 Inflatable Model and Fabrication Plan
 date: 2026-04-06T09:00:00-04:00
-lastmod: 2026-04-06T08:10:56-04:00
+lastmod: 2026-12-08T13:53:08-04:00
 ---
 
 ## Assignment Deliverables
@@ -42,6 +42,10 @@ Don't worry if your fabrication plan is correct or incorrect, the important part
 - Where will the inflation tube go?
 - Will the fan be located inside or outside the inflatable?
 - Are there any parts of the design that seem difficult or still unresolved?
+
+## Check One Difficult Joint
+
+Pick a spot you are unsure how to sew and draw it at a larger scale. Label the two pieces, the stitch lines, and the direction you will feed them through the machine. Use a small sewn sample if drawing it still leaves you guessing. The [tube and opening guide](../07-fabric-fabrication/07-02-sewing-tubes-to-circles-and-holes.md) and the [baffle page](09-02-inflatable-interior-baffles.md) cover two details that can be hard to change after the skin is closed.
 
 ## Grading Rubric
 

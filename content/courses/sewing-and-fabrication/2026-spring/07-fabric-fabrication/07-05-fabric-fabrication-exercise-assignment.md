@@ -1,7 +1,7 @@
 ---
 title: 07.05 Fabric Fabrication Exercise Assignment
 date: 2026-03-16T09:00:00-04:00
-lastmod: 2026-03-16T09:47:43-04:00
+lastmod: 2026-12-08T17:34:47-04:00
 ---
 
 ## Assignment Deliverables
@@ -29,6 +29,10 @@ This exercise builds pattern drafting skills, sewing accuracy, and understanding
 13. Connect the cap on one end of the tube.
 14. Connect the square on the other end of the tube.
 15. Be exact on your seam allowance sewing. If you sew a smaller or larger seam allowance then the pattern pieces will not line up.
+
+## Check Before You Sew
+
+Mark the quarter points on the cap, receiving hole, and both ends of the tube at the stitch lines. Match those points first and work around one quarter at a time. The cut hole is smaller than the stitch line. Clip its allowance toward the stitch line as needed to let it spread, keeping the tips of the cuts short of the stitching. See [Sewing Tubes to Circles and Holes](07-02-sewing-tubes-to-circles-and-holes.md) for an example using an 8-inch finished diameter.
 
 ## Grading Rubric
 
