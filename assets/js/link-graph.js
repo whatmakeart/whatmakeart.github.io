@@ -112,6 +112,17 @@ function renderLocalGraph(container, data) {
     .nodeLabel((node) => escapeHtml(node.name))
     .nodeColor((node) => node.id === pageId ? "#f8c451" : "#8bc9ef")
     .nodeVal((node) => node.id === pageId ? 3 : 1)
+    .nodeCanvasObjectMode(() => "after")
+    .nodeCanvasObject((node, context, globalScale) => {
+      const radius = Math.sqrt(node.id === pageId ? 3 : 1) * 4;
+      context.save();
+      context.font = `${10 / globalScale}px sans-serif`;
+      context.fillStyle = "#fff";
+      context.textAlign = "center";
+      context.textBaseline = "top";
+      context.fillText(node.name, node.x, node.y + radius + 2 / globalScale);
+      context.restore();
+    })
     .linkColor(() => "rgba(190, 210, 230, 0.6)")
     .linkDirectionalArrowLength(5)
     .linkDirectionalArrowRelPos(0.85)

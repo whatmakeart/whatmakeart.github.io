@@ -41,6 +41,41 @@
   padding-left: 1.25rem;
 }
 
+@media screen and (max-width: 991.98px) {
+  .bd-main.bd-main--local-graph {
+    display: grid;
+    grid-template-areas:
+      "intro"
+      "toc"
+      "content"
+      "graph";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    gap: 0.5rem;
+  }
+
+  .bd-main.bd-main--section {
+    grid-template-areas:
+      "intro"
+      "content"
+      "graph";
+    grid-template-rows: auto auto auto;
+  }
+
+  .bd-toc--local-graph {
+    display: contents;
+  }
+
+  .wiki-toc-contents {
+    grid-area: toc;
+    margin: 1rem 0 3rem;
+  }
+
+  .bd-toc--local-graph > .local-link-graph {
+    grid-area: graph;
+  }
+}
+
 @media print {
   .local-link-graph { display: none; }
 }
