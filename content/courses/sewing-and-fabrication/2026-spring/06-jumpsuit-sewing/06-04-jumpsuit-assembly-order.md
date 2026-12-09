@@ -1,12 +1,12 @@
 ---
-title: 06.05 Jumpsuit Assembly Order
+title: 06.04 Jumpsuit Assembly Order
 date: 2026-03-02T09:00:00-04:00
-lastmod: 2026-12-08T17:36:58-04:00
+lastmod: 2026-12-09T05:40:54-04:00
 ---
 
 Spread the cut pieces out on the table and put the small ones next to the panel where they will be sewn. Decide how you will reach each area with the presser foot. If a cuff, pocket, or zipper has to go in while the piece can lie flat, put that step early on your list.
 
-## One Order for a Jumpsuit with a Waist Seam
+## Jumpsuit with a Waist Seam
 
 1. Transfer notches, pocket placement, dart legs, and the end of the opening from the pattern. Group the left and right pieces. Test the stitch and press a sample in your fabric.
 2. Sew the darts and pleats. Attach anything that sits on a flat panel, such as a [patch pocket](../02-pockets/02-03-patch-pocket.md). Have the [inseam pocket](06-01-how-to-sew-an-inseam-pocket-french-seams.md) pieces ready before closing the side seams.

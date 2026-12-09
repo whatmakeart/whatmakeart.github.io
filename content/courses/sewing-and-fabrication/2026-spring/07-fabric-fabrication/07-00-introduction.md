@@ -1,7 +1,7 @@
 ---
 title: 07.00 Introduction
 date: 2026-03-16T09:00:00-04:00
-lastmod: 2026-12-08T17:32:57-04:00
+lastmod: 2026-12-09T05:39:23-04:00
 ---
 
 ## Overview
@@ -21,5 +21,6 @@ Students practice making common forms out of fabric and preparation for designin
 
 ## Key Terms
 
-- **Stitch line** is where the needle goes. The **cut line** is where the scissors go.
+- **Stitch line** is where the needle goes.
+- **Cut line** is where the scissors go.
 - **Registration marks** show which points on the pieces meet during sewing.

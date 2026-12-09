@@ -1,8 +1,7 @@
 ---
 title: 05.05 Make a Jumpsuit Fitting Sample
 date: 2026-02-23T09:00:00-04:00
-lastmod: 2026-12-08T17:38:47-04:00
-toc:
+lastmod: 2026-12-09T05:40:54-04:00
 ---
 
 The pants sample tells you where the waist and crotch sit. Once the top is attached, check how the fabric moves from the shoulders through the crotch. A small change at the waist can make a big difference when you go to sit down.

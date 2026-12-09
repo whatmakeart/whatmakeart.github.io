@@ -1,348 +1,763 @@
 ---
 title: 07.04 Sewing Mitred Fabric Tubes
 date: 2026-03-16T09:00:00-04:00
-lastmod: 2026-03-16T08:16:35-04:00
+lastmod: 2026-12-09T06:13:14-05:00
 ---
 
-<div class="container py-4">
-    <div class="card shadow-sm">
-        <div class="card-header bg-primary text-white">
-            <h1 class="h5 mb-0">Tube-to-Tube Mitre Template Generator</h1>
-        </div>
-        <div class="card-body">
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="mb-3">
-                        <label class="form-label fw-bold small text-uppercase">Branch Tube Diam (D1)</label>
-                        <input type="number" id="branchDiam" class="form-control" value="4" step="0.1">
-                        <small class="text-muted" style="font-size: 0.75rem;">The tube being cut</small>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold small text-uppercase">Main Tube Diam (D2)</label>
-                        <input type="number" id="mainDiam" class="form-control" value="6" step="0.1">
-                        <small class="text-muted" style="font-size: 0.75rem;">The tube being attached to (Receiving)</small>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold small text-uppercase">Intersection Angle (°)</label>
-                        <input type="number" id="angle" class="form-control" value="90" step="1" min="10" max="90">
-                        <small class="text-muted" style="font-size: 0.75rem;">90° is perpendicular (T-joint)</small>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold small text-uppercase">Base Length (L)</label>
-                        <input type="number" id="height" class="form-control" value="5" step="0.1">
-                        <small class="text-muted" style="font-size: 0.75rem;">Length of the shortest side (Branch)</small>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold small text-uppercase">Seam Allowance (Inches)</label>
-                        <input type="number" id="seam" class="form-control" value="0.5" step="0.0625">
-                    </div>
-                    <div id="output" class="alert alert-secondary py-2 small font-monospace">
-                    </div>
-                    <button class="btn btn-primary w-100 fw-bold shadow-sm" onclick="exportSVG()">
-                        Download 1:1 SVG
-                    </button>
-                </div>
-                <div class="col-md-8">
-                    <label class="form-label fw-bold small text-uppercase text-muted">Template Preview</label>
-                    <div class="border rounded bg-light p-2 text-center">
-                        <canvas id="tubeCanvas" style="max-width: 100%; height: auto;"></canvas>
-                    </div>
-                    <p class="text-muted small mt-2 text-center">
-                        <strong>Blue:</strong> Branch Cut & Seams | <strong>Green:</strong> Main Wrap | <strong>Red:</strong> Main Hole<br>
-                        <span style="font-size: 0.8rem;">(Downloads as a 1:1 Scale SVG for Printing)</span>
-                    </p>
-                </div>
+Join a branch tube to the side of a main tube of equal or larger diameter. The calculator drafts the branch and a main tube wrap with 1 inch of finished fabric above and below the opening.
+
+<style>
+.pattern-calculator {
+    --pc-ink: #203039;
+    --pc-muted: #4c5f63;
+    --pc-accent: #1c5b54;
+    --pc-edge: #cbd7d2;
+    --pc-paper: #fffef9;
+    container-type: inline-size;
+    box-sizing: border-box;
+    color: var(--pc-ink);
+    background: #f6f8f5;
+    border: 1px solid var(--pc-edge);
+    border-radius: 12px;
+    margin: 1.5rem 0;
+    width: 100%;
+    text-align: start;
+    line-height: 1.45;
+}
+
+.pattern-calculator *, .pattern-calculator *::before, .pattern-calculator *::after {
+    box-sizing: border-box;
+}
+
+.pattern-calculator [hidden] {
+    display: none !important;
+}
+
+.pattern-calculator .pc-header {
+    padding: 1rem clamp(1rem, 3.5cqi, 1.65rem);
+    background: #193b39;
+    border-radius: 11px 11px 0 0;
+}
+
+.pattern-calculator .pc-header h2 {
+    color: #fffef9;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: clamp(1.22rem, 3.1cqi, 1.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+.pattern-calculator .pc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "controls" "drawing" "actions";
+}
+
+.pattern-calculator .pc-controls, .pattern-calculator .pc-drawing, .pattern-calculator .pc-actions {
+    min-width: 0;
+    padding: clamp(0.85rem, 3.5cqi, 1.65rem);
+}
+
+.pattern-calculator .pc-controls {
+    grid-area: controls;
+    background: #fff;
+}
+
+.pattern-calculator .pc-drawing {
+    grid-area: drawing;
+    border-top: 1px solid var(--pc-edge);
+}
+
+.pattern-calculator .pc-actions {
+    grid-area: actions;
+    background: #fff;
+    border-top: 1px solid var(--pc-edge);
+    border-radius: 0 0 11px 11px;
+}
+
+@container (min-width: 640px) {
+    .pattern-calculator .pc-grid {
+        grid-template-columns: minmax(15rem, 0.9fr) minmax(0, 1.55fr);
+        grid-template-rows: auto 1fr;
+        grid-template-areas: "controls drawing" "actions drawing";
+    }
+
+    .pattern-calculator .pc-controls {
+        padding-bottom: 0;
+    }
+
+    .pattern-calculator .pc-drawing {
+        border-top: 0;
+        border-inline-start: 1px solid var(--pc-edge);
+    }
+
+    .pattern-calculator .pc-actions {
+        padding-top: .4rem;
+        border-top: 0;
+        border-radius: 0 0 0 11px;
+    }
+}
+
+.pattern-calculator .pc-section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.65rem;
+    margin: 0 0 0.75rem;
+}
+
+.pattern-calculator .pc-section-heading h3 {
+    color: var(--pc-ink);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.pattern-calculator .pc-note {
+    color: var(--pc-muted);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+}
+
+.pattern-calculator .pc-field, .pattern-calculator .pc-conditional {
+    margin: 0 0 0.65rem;
+}
+
+.pattern-calculator .pc-conditional {
+    padding-inline-start: 0.65rem;
+    border-inline-start: 2px solid var(--pc-edge);
+}
+
+.pattern-calculator .pc-field label {
+    display: block;
+    margin: 0 0 0.25rem;
+    color: var(--pc-ink);
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.pattern-calculator .pc-field input, .pattern-calculator .pc-field select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    background-color: #fff;
+    color: var(--pc-ink);
+    color-scheme: light;
+    border: 1px solid #899e97;
+    border-radius: 6px;
+    padding: 0.45rem 0.6rem;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.25;
+}
+
+.pattern-calculator .pc-field .pc-note {
+    display: block;
+    margin: 0.2rem 0 0;
+}
+
+.pattern-calculator .pc-field [aria-invalid="true"] {
+    border-color: #9a3325;
+}
+
+.pattern-calculator :is(input, select, button):focus-visible {
+    outline: 2px solid var(--pc-accent);
+    outline-offset: 2px;
+}
+
+.pattern-calculator .pc-results {
+    background: #eef4f0;
+    border-radius: 6px;
+    padding: 0.45rem 0.7rem;
+    margin: 0 0 0.75rem;
+    font-size: 0.8125rem;
+}
+
+.pattern-calculator .pc-results > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 0.65rem;
+    padding: 0.28rem 0;
+}
+
+.pattern-calculator .pc-results > div + div {
+    border-top: 1px solid #d3dfd8;
+}
+
+.pattern-calculator .pc-results :is(dt, dd) {
+    color: var(--pc-ink);
+    margin: 0;
+}
+
+.pattern-calculator .pc-results dt {
+    font-weight: 500;
+}
+
+.pattern-calculator .pc-results dd {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.pattern-calculator .pc-error {
+    margin: 1rem 0 0.75rem;
+    padding: 0.6rem 0.7rem;
+    border-radius: 6px;
+    color: #872c23;
+    background: #fff0eb;
+    font-size: 0.875rem;
+}
+
+.pattern-calculator .pc-download {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    color: #fff;
+    background: var(--pc-accent);
+    border: 1px solid var(--pc-accent);
+    border-radius: 6px;
+    padding: 0.6rem 0.7rem;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pattern-calculator .pc-download:hover:not(:disabled) {
+    background: #124940;
+}
+
+.pattern-calculator .pc-download:disabled {
+    color: #475856;
+    background: #e4ebe7;
+    border-color: var(--pc-edge);
+    cursor: default;
+}
+
+.pattern-calculator .pc-print-note {
+    margin: 0.55rem 0 0;
+}
+
+.pattern-calculator .pc-preview {
+    display: grid;
+    place-items: center;
+    min-height: 10rem;
+    padding: clamp(0.35rem, 2cqi, 0.9rem);
+    border: 1px solid var(--pc-edge);
+    border-radius: 8px;
+    background-color: var(--pc-paper);
+    background-image: linear-gradient(#e8ece4 1px, transparent 1px),
+                      linear-gradient(90deg, #e8ece4 1px, transparent 1px);
+    background-size: 20px 20px;
+    overflow: hidden;
+}
+
+.pattern-calculator .pc-preview svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: min(64vh, 560px);
+    margin: 0;
+    overflow: hidden;
+}
+
+.pattern-calculator .pc-preview [data-line] {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1.4px;
+}
+
+.pattern-calculator .pc-preview [data-line="stitch"] {
+    stroke-dasharray: 4px 3px;
+    stroke-width: 1.2px;
+}
+
+.pattern-calculator .pc-preview [data-label] {
+    font-size: var(--pc-label-size, 0.22px);
+}
+
+.pattern-calculator .pc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0.65rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pattern-calculator .pc-legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pattern-calculator .pc-legend li::before {
+    content: "";
+    width: 1.1rem;
+    border-top: 2px solid #23403f;
+}
+
+.pattern-calculator .pc-legend .pc-stitch::before {
+    border-top-style: dashed;
+    border-top-color: #4e7169;
+}
+
+.pattern-calculator .pc-legend .pc-marks::before {
+    width: 0.6rem;
+    border-top-color: #a24529;
+}
+
+.pattern-calculator .pc-error:empty {
+    margin: 0;
+    padding: 0;
+}
+
+.pattern-calculator .pc-empty {
+    margin-top: 0;
+    min-height: 10rem;
+    padding: 1rem;
+    border: 1px dashed var(--pc-edge);
+    border-radius: 8px;
+}
+</style>
+
+<section id="mitre-calculator" class="pattern-calculator" aria-labelledby="mitre-title">
+    <header class="pc-header">
+        <h2 id="mitre-title">Mitred tube pattern calculator</h2>
+    </header>
+    <div class="pc-grid">
+        <div class="pc-controls" role="group" aria-labelledby="mitre-measurements">
+            <div class="pc-section-heading">
+                <h3 id="mitre-measurements">Measurements</h3>
+                <span class="pc-note">Lengths in inches</span>
             </div>
+            <div class="pc-field">
+                <label for="mitre-branchDiameter">Finished branch tube diameter</label>
+                <input id="mitre-branchDiameter" data-field="branchDiameter" type="number" value="4" min="0" step="any" inputmode="decimal">
+            </div>
+            <div class="pc-field">
+                <label for="mitre-mainDiameter">Finished main tube diameter</label>
+                <input id="mitre-mainDiameter" data-field="mainDiameter" type="number" value="6" min="0" step="any" inputmode="decimal">
+            </div>
+            <div class="pc-field">
+                <label for="mitre-angle">Intersection angle (°)</label>
+                <input id="mitre-angle" data-field="angle" type="number" value="90" min="10" max="90" step="any" inputmode="decimal" aria-describedby="mitre-angle-help">
+                <span class="pc-note" id="mitre-angle-help">10° to 90°. Use 90° for a perpendicular T-joint.</span>
+            </div>
+            <div class="pc-field">
+                <label for="mitre-length">Shortest finished branch length</label>
+                <input id="mitre-length" data-field="length" type="number" value="5" min="0" step="any" inputmode="decimal" aria-describedby="mitre-length-help">
+                <span class="pc-note" id="mitre-length-help">Measure from the free end to the closest point of the joint.</span>
+            </div>
+            <div class="pc-field">
+                <label for="mitre-seam">Seam allowance</label>
+                <input id="mitre-seam" data-field="seam" type="number" value="0.5" min="0" step="any" inputmode="decimal">
+            </div>
+            <p class="pc-error" id="mitre-error" data-error role="status"></p>
+        </div>
+        <div class="pc-drawing" role="group" aria-labelledby="mitre-preview-title">
+            <div class="pc-section-heading">
+                <h3 id="mitre-preview-title">Pattern preview</h3>
+                <span class="pc-note">Scaled to fit</span>
+            </div>
+            <div class="pc-preview" data-preview hidden></div>
+            <p class="pc-empty pc-note" data-empty hidden>Adjust the measurements to see the pattern.</p>
+            <ul class="pc-legend pc-note" aria-label="Pattern legend" hidden>
+                <li data-cut-key>Cut line</li>
+                <li class="pc-stitch" data-stitch-key>Stitch line</li>
+                <li class="pc-marks">Matching marks 1–4</li>
+            </ul>
+            <noscript>Enable JavaScript to calculate and download the pattern.</noscript>
+        </div>
+        <div class="pc-actions">
+            <dl class="pc-results" data-results aria-label="Calculated dimensions" hidden></dl>
+            <button class="pc-download" type="button" data-download disabled>Download full-size SVG</button>
+            <p class="pc-note pc-print-note">Print at 100% and measure the 1-inch square. Tile large patterns across pages or use a wide-format printer.</p>
         </div>
     </div>
-</div>
+</section>
 
 <script>
-    const inputs = ['branchDiam', 'mainDiam', 'angle', 'height', 'seam'];
-    const canvas = document.getElementById('tubeCanvas');
-    const ctx = canvas.getContext('2d');
-    let currentData = {};
+(() => {
+    const root = document.getElementById('mitre-calculator');
+    const fields = Object.fromEntries(
+        Array.from(root.querySelectorAll('[data-field]'), field => [field.dataset.field, field])
+    );
+    const results = root.querySelector('[data-results]');
+    const errorMessage = root.querySelector('[data-error]');
+    const preview = root.querySelector('[data-preview]');
+    const emptyPreview = root.querySelector('[data-empty]');
+    const download = root.querySelector('[data-download]');
+    const legend = root.querySelector('.pc-legend');
+    const cutKey = legend.querySelector('[data-cut-key]');
+    const stitchKey = legend.querySelector('[data-stitch-key]');
+    const invalidSize = 'These dimensions are too extreme to draw. Check the measurements.';
+    const line = {
+        cut: 'data-line="cut" fill="none" stroke="#23403f" stroke-width=".018" stroke-linejoin="round"',
+        stitch: 'data-line="stitch" fill="none" stroke="#4e7169" stroke-width=".012" stroke-dasharray=".10 .07"',
+        mark: 'data-line="mark" fill="none" stroke="#a24529" stroke-width=".018" stroke-linecap="round"'
+    };
+    const textStyle = 'data-label="" fill="#263c3c" font-family="sans-serif" font-size=".22"';
 
-    function calculate() {
-        // 1. Get and sanitize inputs
-        let D1 = parseFloat(document.getElementById('branchDiam').value) || 0;
-        const D2 = parseFloat(document.getElementById('mainDiam').value) || 0;
-        let angleDeg = parseFloat(document.getElementById('angle').value) || 90;
-        const H = parseFloat(document.getElementById('height').value) || 0;
-        const seam = parseFloat(document.getElementById('seam').value) || 0;
+    class MeasurementError extends Error {
+        constructor(message, field) {
+            super(message);
+            this.field = field;
+        }
+    }
 
-        // Constraint: Branch tube cannot be larger than Main tube for standard coping
-        if (D1 >= D2) D1 = D2 * 0.999; 
-        if (angleDeg < 10) angleDeg = 10;
-        if (angleDeg > 90) angleDeg = 90;
+    function measurement(key, name, { zero = false, min = 0, max = Infinity } = {}) {
+        const value = fields[key].valueAsNumber;
+        if (!Number.isFinite(value) || (zero ? value < 0 : value <= 0)) {
+            throw new MeasurementError(`${name} must be ${zero ? 'zero or greater' : 'greater than zero'}.`, key);
+        }
+        if (value < min || value > max) {
+            throw new MeasurementError(`${name} must be between ${min}° and ${max}°.`, key);
+        }
+        return value;
+    }
 
-        const r1 = D1 / 2;
-        const r2 = D2 / 2;
-        const alphaRad = angleDeg * (Math.PI / 180);
-        const width = Math.PI * D1;
-        const resolution = 360; 
+    function format(value) {
+        return value >= 0.0005 && value < 1e9
+            ? value.toLocaleString('en-US', { maximumFractionDigits: 3 })
+            : (value === 0 ? '0' : value.toExponential(2));
+    }
 
-        // 2. Generate true cut line for BRANCH tube
-        let rawPoints = [];
-        for (let i = 0; i <= resolution; i++) {
-            let theta = (i / resolution) * Math.PI * 2;
-            let x = r1 * theta;
-            
-            let term1 = (r1 * Math.cos(theta)) / Math.tan(alphaRad);
-            let rootVal = Math.pow(r2, 2) - Math.pow(r1 * Math.sin(theta), 2);
-            let term2 = Math.sqrt(Math.max(0, rootVal)) / Math.sin(alphaRad);
-            
-            let y = term1 + term2;
-            rawPoints.push({x, y});
+    const inches = value => `${format(value)} in`;
+    const size = (w, h) => `${format(w)} × ${format(h)} in`;
+    const xy = ({ x, y }) => `${x} ${y}`;
+    const segment = (a, b) => `M ${xy(a)} L ${xy(b)} `;
+    const rect = (x, y, w, h, style) =>
+        `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${style}/>`;
+    const path = (d, style) => `<path d="${d}" ${style}/>`;
+
+    // Keep the print sheet and the responsive preview on the same SVG geometry.
+    function sheet(description, rows) {
+        const margin = .5;
+        const gap = 1;
+        const rowWidths = rows.map(row =>
+            row.reduce((width, piece) => width + Math.max(piece.width, piece.title.length * .15), 0)
+            + gap * (row.length - 1)
+        );
+        const width = Math.max(3.3, ...rowWidths) + 2 * margin;
+        let y = 2.25;
+        let content = rect(.5, .5, 1, 1, line.cut);
+        content += `<text x="1.7" y="1.07" ${textStyle}>1 in scale check</text>`;
+
+        rows.forEach((row, index) => {
+            let x = (width - rowWidths[index]) / 2;
+            for (const piece of row) {
+                const slot = Math.max(piece.width, piece.title.length * .15);
+                const left = x + (slot - piece.width) / 2;
+                content += `<text x="${x + slot / 2}" y="${y - .32}" ${textStyle} text-anchor="middle" font-weight="700">${piece.title}</text>`;
+                content += `<g transform="translate(${left} ${y})" data-piece="${piece.id}">${piece.content}</g>`;
+                x += slot + gap;
+            }
+            y += Math.max(...row.map(piece => piece.height)) + 1;
+        });
+
+        const height = y - 1 + margin;
+        if (![width, height].every(Number.isFinite) || /(?:NaN|Infinity)/.test(content)) {
+            throw new MeasurementError(invalidSize);
         }
 
-        let minY = Math.min(...rawPoints.map(p => p.y));
-        let maxY = Math.max(...rawPoints.map(p => p.y));
-        
-        let points = rawPoints.map(p => ({
-            x: p.x,
-            y: (p.y - minY) + H 
-        }));
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}in" height="${height}in" viewBox="0 0 ${width} ${height}" role="img" aria-label="${description}"><title>${description}</title>${content}</svg>`;
+    }
 
-        let newMaxY = (maxY - minY) + H;
+    function mount(calculate, filename) {
+        let artwork = '';
+        let invalidField;
 
-        // 3. Generate seam allowance points via normal angle offset
-        let seamPoints = [];
-        for (let i = 0; i <= resolution; i++) {
-            let prev = points[i === 0 ? resolution - 1 : i - 1];
-            let next = points[i === resolution ? 1 : i + 1];
+        function fitLabels() {
+            const svg = preview.querySelector('svg');
+            if (!svg) return;
+            const bounds = svg.getBoundingClientRect();
+            const { width, height } = svg.viewBox.baseVal;
+            const scale = Math.min(bounds.width / width, bounds.height / height);
+            if (scale <= 0) return;
+            // Shrink the labels again on oversized patterns to leave room for both pieces.
+            const minimum = Math.min(10, 360 / width * scale);
+            svg.style.setProperty('--pc-label-size', `${Math.max(.22, minimum / scale)}px`);
+        }
 
-            let px = prev.x, nx = next.x;
-            if (i === 0) px -= width;
-            if (i === resolution) nx += width;
+        function update() {
+            invalidField?.removeAttribute('aria-invalid');
+            invalidField?.removeAttribute('aria-errormessage');
+            invalidField = null;
+            try {
+                const { svg, dimensions } = calculate();
+                artwork = svg;
+                const items = dimensions.map(([label, value]) => {
+                    const row = document.createElement('div');
+                    const term = document.createElement('dt');
+                    const detail = document.createElement('dd');
+                    term.textContent = label;
+                    detail.textContent = value;
+                    row.append(term, detail);
+                    return row;
+                });
+                results.replaceChildren(...items);
+                if (errorMessage.textContent) errorMessage.textContent = '';
+                results.hidden = false;
+                preview.hidden = false;
+                emptyPreview.hidden = true;
+                legend.hidden = false;
+                stitchKey.hidden = fields.seam.valueAsNumber === 0;
+                cutKey.textContent = stitchKey.hidden ? 'Cut and stitch line' : 'Cut line';
+                preview.innerHTML = artwork;
+                fitLabels();
+                download.disabled = false;
+            } catch (error) {
+                if (!(error instanceof MeasurementError)) throw error;
+                artwork = '';
+                preview.replaceChildren();
+                preview.hidden = true;
+                emptyPreview.hidden = false;
+                legend.hidden = true;
+                results.hidden = true;
+                download.disabled = true;
+                errorMessage.textContent = error.message;
+                invalidField = fields[error.field];
+                invalidField?.setAttribute('aria-invalid', 'true');
+                invalidField?.setAttribute('aria-errormessage', errorMessage.id);
+            }
+        }
 
-            let dx = nx - px;
-            let dy = next.y - prev.y;
-            let len = Math.sqrt(dx*dx + dy*dy);
-            
-            let normX = -dy / len;
-            let normY = dx / len;
+        for (const field of Object.values(fields)) {
+            field.addEventListener(field.tagName === 'SELECT' ? 'change' : 'input', update);
+        }
+        download.addEventListener('click', () => {
+            if (!artwork) return;
+            const url = URL.createObjectURL(new Blob([artwork], { type: 'image/svg+xml;charset=utf-8' }));
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.append(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 30000);
+        });
 
-            seamPoints.push({
-                x: points[i].x + normX * seam,
-                y: points[i].y + normY * seam
+        if ('ResizeObserver' in window) new ResizeObserver(fitLabels).observe(preview);
+        update();
+    }
+
+    const TAU = 2 * Math.PI;
+    const samples = 720;
+
+    function outline(points, style) {
+        const coordinates = points.map(({ x, y }) => `${+x.toPrecision(13)} ${+y.toPrecision(13)}`);
+        return path(`M ${coordinates.join(' L ')} Z`, style);
+    }
+
+    function intersections(branchRadius, mainRadius, angle, length) {
+        const ratio = branchRadius / mainRadius;
+        const sinAngle = Math.sin(angle);
+        const cosAngle = Math.cos(angle);
+        const step = TAU * branchRadius / samples;
+        const branch = [];
+        const opening = [];
+        for (let i = 0; i < samples; i++) {
+            const theta = TAU * i / samples;
+            const sinTheta = Math.sin(theta);
+            const transverse = ratio * sinTheta;
+            const radial = Math.sqrt((1 - transverse) * (1 + transverse));
+            // Distance from the crown of the main tube to this intersection.
+            const recession = branchRadius * (ratio * sinTheta ** 2 / (1 + radial));
+
+            // Measure back from a free end beyond the main tube. At theta = 0
+            // the intersection is closest to that end, so its sewn length is L.
+            branch.push({
+                x: step * i,
+                y: -length - (recession + branchRadius * (2 * cosAngle * Math.sin(theta / 2) ** 2)) / sinAngle
+            });
+            opening.push({
+                x: mainRadius * Math.asin(transverse),
+                y: (recession * cosAngle - branchRadius * Math.cos(theta)) / sinAngle
             });
         }
-
-        // 4. Generate hole pattern for MAIN tube
-        let rawHolePoints = [];
-        let minHY = Infinity, maxHY = -Infinity;
-        const mainWidth = Math.PI * D2;
-        
-        for (let i = 0; i <= resolution; i++) {
-            let theta = (i / resolution) * Math.PI * 2;
-            
-            // X on flattened main tube (Arc length)
-            let sinVal = (r1 * Math.sin(theta)) / r2;
-            sinVal = Math.max(-1, Math.min(1, sinVal)); // Protect precision
-            let hX = (mainWidth / 2) + r2 * Math.asin(sinVal);
-            
-            // Y on flattened main tube (Axial projection)
-            let rootVal = Math.max(0, Math.pow(r2, 2) - Math.pow(r1 * Math.sin(theta), 2));
-            let hY = (Math.sqrt(rootVal) * Math.cos(alphaRad) / Math.sin(alphaRad)) + 
-                     (r1 * Math.cos(theta) / Math.sin(alphaRad));
-                     
-            rawHolePoints.push({x: hX, y: hY});
-            if (hY < minHY) minHY = hY;
-            if (hY > maxHY) maxHY = hY;
-        }
-
-        const holeHeight = maxHY - minHY;
-        const mainPadding = 1.0; // 1-inch padding top and bottom of hole
-        const mainWrapHeight = holeHeight + (mainPadding * 2);
-        
-        let holePoints = rawHolePoints.map(p => ({
-            x: p.x,
-            y: (p.y - minHY) + mainPadding
-        }));
-
-        currentData = { D1, D2, angleDeg, H, seam, width, points, seamPoints, newMaxY, mainWidth, mainWrapHeight, holePoints, holeHeight };
-
-        document.getElementById('output').innerHTML = `
-            <div class="mb-1 border-bottom pb-1">Branch: <strong>Ø${D1.toFixed(2)}"</strong> | Main: <strong>Ø${D2.toFixed(2)}"</strong></div>
-            <div>Branch Pattern Size: <strong>${(width+2*seam).toFixed(2)}" W x ${(newMaxY+seam).toFixed(2)}" H</strong></div>
-            <div>Main Hole Wrap Size: <strong>${mainWidth.toFixed(2)}" W x ${mainWrapHeight.toFixed(2)}" H</strong></div>
-        `;
-
-        drawCanvas();
+        return { branch, opening, step };
     }
 
-    function drawCanvas() {
-        canvas.width = 800;
-        canvas.height = 700; // Taller to fit both
-        const { D1, D2, angleDeg, seam, width, points, seamPoints, newMaxY, mainWidth, mainWrapHeight, holePoints } = currentData;
-        
-        const gap = 1.5; // Gap between templates
-        const totalMathWidth = Math.max(width + 2 * seam, mainWidth);
-        const totalMathHeight = (newMaxY + 2 * seam) + gap + mainWrapHeight;
-        
-        const scale = Math.min((canvas.width - 60) / totalMathWidth, (canvas.height - 60) / totalMathHeight);
-        
-        const drawStartX = (canvas.width - totalMathWidth * scale) / 2;
-        const drawStartY = canvas.height - (canvas.height - totalMathHeight * scale) / 2;
-
-        // Coordinate Translators
-        const bX = (x) => drawStartX + (x + seam + (totalMathWidth - (width + 2*seam))/2) * scale;
-        const bY = (y) => drawStartY - (y + seam + mainWrapHeight + gap) * scale;
-        
-        const mX = (x) => drawStartX + (x + (totalMathWidth - mainWidth)/2) * scale;
-        const mY = (y) => drawStartY - y * scale;
-
-        ctx.clearRect(0,0, canvas.width, canvas.height);
-
-        // --- 1. DRAW BRANCH PATTERN ---
-        ctx.beginPath();
-        ctx.strokeStyle = '#0d6efd';
-        ctx.lineWidth = 2;
-        
-        ctx.moveTo(bX(-seam), bY(-seam));
-        ctx.lineTo(bX(width + seam), bY(-seam));
-        ctx.lineTo(bX(width + seam), bY(seamPoints[seamPoints.length-1].y));
-        ctx.lineTo(bX(seamPoints[seamPoints.length-1].x), bY(seamPoints[seamPoints.length-1].y));
-        
-        for (let i = seamPoints.length - 1; i >= 0; i--) {
-            ctx.lineTo(bX(seamPoints[i].x), bY(seamPoints[i].y));
-        }
-        ctx.lineTo(bX(-seam), bY(seamPoints[0].y));
-        ctx.closePath();
-
-        ctx.fillStyle = 'rgba(13, 110, 253, 0.05)';
-        ctx.fill();
-        ctx.stroke();
-
-        if (seam > 0) {
-            ctx.beginPath();
-            ctx.setLineDash([5, 5]);
-            ctx.strokeStyle = '#0d6efd';
-            
-            ctx.moveTo(bX(0), bY(0));
-            ctx.lineTo(bX(width), bY(0));
-            ctx.moveTo(bX(0), bY(0));
-            ctx.lineTo(bX(0), bY(points[0].y));
-            ctx.moveTo(bX(width), bY(0));
-            ctx.lineTo(bX(width), bY(points[points.length-1].y));
-
-            ctx.moveTo(bX(points[0].x), bY(points[0].y));
-            for (let i = 1; i < points.length; i++) {
-                ctx.lineTo(bX(points[i].x), bY(points[i].y));
+    // The unrolled receiving opening is convex. Intersect the half-planes
+    // moved inward by the seam allowance. Clipping drops collapsed corners.
+    function insetOpening(opening, seam) {
+        if (seam === 0) return opening;
+        let inset = opening;
+        for (let i = 0; i < opening.length && inset.length >= 3; i++) {
+            const a = opening[i];
+            const b = opening[(i + 1) % opening.length];
+            const length = Math.hypot(b.x - a.x, b.y - a.y);
+            const nx = (a.y - b.y) / length;
+            const ny = (b.x - a.x) / length;
+            const distance = p => nx * (p.x - a.x) + ny * (p.y - a.y) - seam;
+            const clipped = [];
+            let previous = inset.at(-1);
+            let before = distance(previous);
+            for (const point of inset) {
+                const after = distance(point);
+                if ((before >= 0) !== (after >= 0)) {
+                    const t = before / (before - after);
+                    clipped.push({
+                        x: previous.x + t * (point.x - previous.x),
+                        y: previous.y + t * (point.y - previous.y)
+                    });
+                }
+                if (after >= 0) clipped.push(point);
+                previous = point;
+                before = after;
             }
-            ctx.stroke();
-            ctx.setLineDash([]);
+            inset = clipped;
         }
-
-        // Branch Labels
-        ctx.fillStyle = '#212529';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.font = 'bold 16px sans-serif';
-        ctx.fillText('BRANCH TUBE PATTERN', bX(width/2), bY(newMaxY / 2) - 15);
-        ctx.font = '14px sans-serif';
-        ctx.fillText(`D1: ${D1.toFixed(1)}" | D2: ${D2.toFixed(1)}"`, bX(width/2), bY(newMaxY / 2) + 5);
-        ctx.fillText(`Angle: ${angleDeg}° | Seam: ${seam}"`, bX(width/2), bY(newMaxY / 2) + 25);
-
-        // --- 2. DRAW MAIN TUBE PATTERN ---
-        ctx.beginPath();
-        ctx.strokeStyle = '#198754';
-        ctx.lineWidth = 2;
-        ctx.rect(mX(0), mY(mainWrapHeight), mainWidth * scale, mainWrapHeight * scale);
-        ctx.fillStyle = 'rgba(25, 135, 84, 0.05)';
-        ctx.fill();
-        ctx.stroke();
-
-        // The Hole Cutout
-        ctx.beginPath();
-        ctx.strokeStyle = '#dc3545';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([5, 5]);
-        ctx.moveTo(mX(holePoints[0].x), mY(holePoints[0].y));
-        for(let i=1; i<holePoints.length; i++) {
-            ctx.lineTo(mX(holePoints[i].x), mY(holePoints[i].y));
-        }
-        ctx.closePath();
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Main Labels
-        ctx.fillStyle = '#212529';
-        ctx.font = 'bold 16px sans-serif';
-        ctx.fillText('MAIN TUBE HOLE (RECEIVER)', mX(mainWidth/2), mY(mainWrapHeight) + 30);
-
-        // --- 3. SCALE CHECK ---
-        const sqSize = 1 * scale; 
-        ctx.strokeStyle = '#000';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(20, 20, sqSize, sqSize);
-        ctx.textAlign = 'left';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.fillText('1x1" SCALE CHECK', 20 + sqSize + 10, 20 + sqSize/2);
+        return inset;
     }
 
-    function exportSVG() {
-        const { D1, D2, angleDeg, seam, width, points, seamPoints, newMaxY, mainWidth, mainWrapHeight, holePoints } = currentData;
-        
-        const gap = 1.0;
-        const totalMathWidth = Math.max(width + 2 * seam, mainWidth);
-        const totalMathHeight = (newMaxY + 2 * seam) + gap + mainWrapHeight;
-        
-        const sX = (x) => x + seam + (totalMathWidth - (width + 2*seam))/2;
-        const sY = (y) => totalMathHeight - (y + seam + mainWrapHeight + gap);
+    // The branch edge is periodic through the longitudinal seam. Take the
+    // upper boundary of its outward offset, including the round corners.
+    function branchCutEdge(branch, width, step, seam) {
+        if (seam === 0) return [...branch, { x: width, y: branch[0].y }];
+        const yAt = index => branch[(index % samples + samples) % samples].y;
 
-        const mX = (x) => x + (totalMathWidth - mainWidth)/2;
-        const mY = (y) => totalMathHeight - y;
+        function cutAt(x) {
+            const first = Math.ceil((x - seam) / step);
+            const last = Math.floor((x + seam) / step);
+            let y = Infinity;
+            for (let i = first - 1; i <= last; i++) {
+                const left = i * step;
+                const startY = yAt(i);
+                const delta = Math.abs(x - left);
+                // At a vertex, the outward offset follows a circle.
+                if (delta <= seam) {
+                    y = Math.min(y, startY - seam * Math.sqrt(1 - (delta / seam) ** 2));
+                }
 
-        let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${totalMathWidth}in" height="${totalMathHeight}in" viewBox="0 0 ${totalMathWidth} ${totalMathHeight}">`;
-        
-        // 1. BRANCH PATTERN
-        svg += `<path d="M ${sX(-seam)} ${sY(-seam)} L ${sX(width + seam)} ${sY(-seam)} L ${sX(width + seam)} ${sY(seamPoints[seamPoints.length-1].y)} L ${sX(seamPoints[seamPoints.length-1].x)} ${sY(seamPoints[seamPoints.length-1].y)} `;
-        for (let i = seamPoints.length - 1; i >= 0; i--) {
-            svg += `L ${sX(seamPoints[i].x)} ${sY(seamPoints[i].y)} `;
-        }
-        svg += `L ${sX(-seam)} ${sY(seamPoints[0].y)} Z" fill="none" stroke="blue" stroke-width="0.02" />`;
-
-        if (seam > 0) {
-            svg += `<line x1="${sX(0)}" y1="${sY(0)}" x2="${sX(width)}" y2="${sY(0)}" stroke="blue" stroke-dasharray="0.1, 0.1" stroke-width="0.01" />`;
-            svg += `<line x1="${sX(0)}" y1="${sY(0)}" x2="${sX(0)}" y2="${sY(points[0].y)}" stroke="blue" stroke-dasharray="0.1, 0.1" stroke-width="0.01" />`;
-            svg += `<line x1="${sX(width)}" y1="${sY(0)}" x2="${sX(width)}" y2="${sY(points[points.length-1].y)}" stroke="blue" stroke-dasharray="0.1, 0.1" stroke-width="0.01" />`;
-            svg += `<path d="M ${sX(points[0].x)} ${sY(points[0].y)} `;
-            for (let i = 1; i < points.length; i++) {
-                svg += `L ${sX(points[i].x)} ${sY(points[i].y)} `;
+                // Along a segment, move its endpoints by the same normal.
+                const dy = yAt(i + 1) - startY;
+                const segmentLength = Math.hypot(step, dy);
+                const offsetX = left + seam * (dy / segmentLength);
+                const along = (x - offsetX) / step;
+                if (along >= 0 && along <= 1) {
+                    y = Math.min(y, startY - seam * (step / segmentLength) + dy * along);
+                }
             }
-            svg += `" fill="none" stroke="blue" stroke-dasharray="0.1, 0.1" stroke-width="0.01" />`;
+            return { x, y };
         }
 
-        const bTextY = sY(newMaxY / 2);
-        svg += `<text x="${sX(width/2)}" y="${bTextY - 0.2}" font-family="sans-serif" font-size="0.25" font-weight="bold" fill="black" text-anchor="middle">BRANCH TUBE PATTERN</text>`;
-        svg += `<text x="${sX(width/2)}" y="${bTextY + 0.15}" font-family="sans-serif" font-size="0.18" fill="black" text-anchor="middle">D1: ${D1.toFixed(1)}" | D2: ${D2.toFixed(1)}"</text>`;
-        svg += `<text x="${sX(width/2)}" y="${bTextY + 0.4}" font-family="sans-serif" font-size="0.18" fill="black" text-anchor="middle">Angle: ${angleDeg}° | Seam: ${seam}"</text>`;
-
-        // 2. MAIN TUBE PATTERN
-        svg += `<rect x="${mX(0)}" y="${mY(mainWrapHeight)}" width="${mainWidth}" height="${mainWrapHeight}" fill="none" stroke="green" stroke-width="0.02" />`;
-        svg += `<path d="M ${mX(holePoints[0].x)} ${mY(holePoints[0].y)} `;
-        for(let i=1; i<holePoints.length; i++) {
-            svg += `L ${mX(holePoints[i].x)} ${mY(holePoints[i].y)} `;
+        const edge = [cutAt(-seam)];
+        for (let i = Math.ceil(-seam / step); i <= samples + Math.floor(seam / step); i++) {
+            const x = step * i;
+            if (x > -seam && x < width + seam) edge.push(cutAt(x));
         }
-        svg += `Z" fill="none" stroke="red" stroke-dasharray="0.1, 0.1" stroke-width="0.02" />`;
-        
-        svg += `<text x="${mX(mainWidth/2)}" y="${mY(mainWrapHeight) + 0.4}" font-family="sans-serif" font-size="0.25" font-weight="bold" fill="black" text-anchor="middle">MAIN TUBE HOLE (RECEIVER)</text>`;
-
-        // 3. SCALE CHECK
-        svg += `<rect x="0.5" y="0.5" width="1" height="1" fill="none" stroke="black" stroke-width="0.01" />`;
-        svg += `<text x="1.7" y="1.05" font-family="sans-serif" font-size="0.18" font-weight="bold" fill="black">1x1" SCALE CHECK</text>`;
-
-        svg += `</svg>`;
-
-        const blob = new Blob([svg], {type: 'image/svg+xml'});
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = `tube-templates.svg`;
-        link.click();
+        edge.push(cutAt(width + seam));
+        return edge;
     }
 
-    inputs.forEach(id => document.getElementById(id).addEventListener('input', calculate));
-    calculate();
+    function matchMark(point, nx, ny, number, depth) {
+        const end = { x: point.x + depth * nx, y: point.y + depth * ny };
+        const x = end.x + .11 * nx;
+        const y = end.y + .11 * ny;
+        return path(segment(point, end), line.mark)
+            + `<text x="${x}" y="${y}" ${textStyle} text-anchor="middle" dominant-baseline="central">${number}</text>`;
+    }
+
+    function branchPiece(branch, width, step, length, seam, guides) {
+        const cut = branchCutEdge(branch, width, step, seam);
+        const minY = Math.min(...cut.map(p => p.y));
+        const left = -seam;
+        const right = width + seam;
+        let content = outline([...cut, { x: right, y: seam }, { x: left, y: seam }], line.cut);
+        if (seam > 0) {
+            content += outline([...branch, { x: width, y: branch[0].y }, { x: width, y: 0 }, { x: 0, y: 0 }], line.stitch);
+        }
+        guides.forEach((index, number) => {
+            content += matchMark(branch[index], 0, 1, number + 1, Math.min(.18, length / 8));
+        });
+        return {
+            id: 'branch', title: 'Branch tube', width: width + 2 * seam, height: seam - minY,
+            content: `<g transform="translate(${seam} ${-minY})">${content}</g>`
+        };
+    }
+
+    function receiverPiece(opening, cut, wrapWidth, holeHeight, seam, guides) {
+        const border = 1;
+        const cutWidth = wrapWidth + 2 * seam;
+        const cutHeight = holeHeight + 2 * (border + seam);
+        const cx = cutWidth / 2;
+        const cy = border + seam - opening[0].y;
+        let content = rect(0, 0, cutWidth, cutHeight, line.cut);
+        if (seam > 0) content += rect(seam, seam, wrapWidth, holeHeight + 2 * border, line.stitch);
+
+        let hole = outline(cut, line.cut);
+        if (seam > 0) hole += outline(opening, line.stitch);
+        guides.forEach((index, number) => {
+            const a = opening[index - 1];
+            const b = opening[index + 1];
+            const length = Math.hypot(b.x - a.x, b.y - a.y);
+            hole += matchMark(opening[index], (b.y - a.y) / length, (a.x - b.x) / length, number + 1, .18);
+        });
+
+        return {
+            id: 'receiver', title: 'Main tube receiver', width: cutWidth, height: cutHeight,
+            content: content + `<g transform="translate(${cx} ${cy})" data-opening="">${hole}</g>`
+        };
+    }
+
+    function calculate() {
+        const branchDiameter = measurement('branchDiameter', 'Branch tube diameter');
+        const mainDiameter = measurement('mainDiameter', 'Main tube diameter');
+        const angle = measurement('angle', 'Intersection angle', { min: 10, max: 90 });
+        const length = measurement('length', 'Shortest branch length');
+        const seam = measurement('seam', 'Seam allowance', { zero: true });
+        if (branchDiameter > mainDiameter) {
+            throw new MeasurementError('The branch tube diameter must be equal to or smaller than the main tube diameter.', 'branchDiameter');
+        }
+
+        const branchRadius = branchDiameter / 2;
+        const mainRadius = mainDiameter / 2;
+        const radians = angle * Math.PI / 180;
+        const wrapWidth = Math.PI * mainDiameter;
+        const openingWidth = 2 * mainRadius * Math.asin(branchRadius / mainRadius);
+        const holeHeight = branchDiameter / Math.sin(radians);
+        if (![wrapWidth, openingWidth, holeHeight].every(value => value > 0 && Number.isFinite(value))) {
+            throw new MeasurementError(invalidSize);
+        }
+
+        function allowanceError() {
+            return new MeasurementError('The allowance leaves no cut opening in the main tube. Reduce it or increase the branch diameter.', 'seam');
+        }
+        if (2 * seam >= Math.min(openingWidth, holeHeight)) throw allowanceError();
+        const { branch, opening, step } = intersections(branchRadius, mainRadius, radians, length);
+        if (!(step > 0)) throw new MeasurementError(invalidSize);
+        const cut = insetOpening(opening, seam);
+        if (cut.length < 3) throw allowanceError();
+
+        const guides = [samples / 8, 3 * samples / 8, 5 * samples / 8, 7 * samples / 8];
+        const wall = branchPiece(branch, step * samples, step, length, seam, guides);
+        const wrap = receiverPiece(opening, cut, wrapWidth, holeHeight, seam, guides);
+
+        return {
+            svg: sheet('Mitred tube pattern with branch, main receiver, and a one-inch scale square', [[wall], [wrap]]),
+            dimensions: [
+                ['Branch cut size', size(wall.width, wall.height)],
+                ['Main wrap cut size', size(wrap.width, wrap.height)],
+                ['Opening stitch size', size(openingWidth, holeHeight)]
+            ]
+        };
+    }
+
+    mount(calculate, 'tube-templates.svg');
+})();
 </script>
