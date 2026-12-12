@@ -1,23 +1,22 @@
 ---
 title: 09.00 Introduction
 date: 2026-10-23T09:30:00-04:00
-lastmod: 2026-10-17T09:37:05-04:00
+lastmod: 2026-12-12T10:54:54-04:00
 ---
 
 ## Overview
 
-Wood construction depends on how parts meet and how the joint responds to force. Compare a few useful joints and mechanical connections, then select methods that fit the structure, appearance, and assembly needs of the display project.
+Students will continue assembling the rolling tool cart and compare ways to join its wood components. They will examine how pilot holes, clearance holes, and countersinks affect the fit of a fastener and the surfaces of the joint.
 
-Practice pilot holes, clearance holes, countersinking, and removable fasteners on the actual stock. Make a full-size bracket pattern and confirm that a screwdriver or wrench can still reach the connection after the parts are assembled.
+Students will apply those decisions to their custom tool holders. They will check whether a screwdriver or wrench can reach each fastener once the holder is in place and document progress on their individual designs.
 
 ## Learning Objectives
 
-- Compare a butt joint, a supported joint, and a removable connection.
+- Compare a permanent joint with a connection that can be taken apart.
 - Distinguish a pilot hole from a clearance hole.
-- Choose fastener type and length for the material and connection.
-- Test a screw or threaded insert without splitting or stripping the stock.
-- Plan tool access and disassembly for mixed-material construction.
-- Refine the wood structure and bracket pattern for the next module.
+- Select a fastener type and length for the materials being joined.
+- Check tool access and the order of assembly before attaching a holder.
+- Document a fabrication test and identify the next step.
 
 ## Key Terms
 
