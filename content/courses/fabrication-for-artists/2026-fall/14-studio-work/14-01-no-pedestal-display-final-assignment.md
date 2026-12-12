@@ -1,7 +1,7 @@
 ---
 title: 14.01 No Pedestal Display Final Assignment
 date: 2026-12-04T09:30:00-04:00
-lastmod: 2026-12-12T11:14:08-04:00
+lastmod: 2026-12-12T13:06:06-04:00
 ---
 
 ## Assignment Deliverables
@@ -10,9 +10,9 @@ lastmod: 2026-12-12T11:14:08-04:00
 
 ## Assignment Overview
 
-Fabricate and test one of the ideas from your [No Pedestal Display ideation sketches](../13-display-methods/13-03-no-pedestal-custom-ideation-sketch-assignment.md). Design the device around a specific three-dimensional artwork or a component of an installation. A conventional pedestal does not meet the assignment requirements.
+Fabricate and test one of the ideas from your [No Pedestal Display ideation sketches](../13-display-methods/13-03-no-pedestal-custom-ideation-sketch-assignment.md). Design the device around a specific three-dimensional artwork, two-dimensional artwork, or a component of an installation. A conventional pedestal, a white prismatic cube, does not meet the assignment requirements.
 
-Start with what you want the audience to notice. A small cradle might tilt a sculpture just enough to reveal its underside. A framework might hold a garment in a particular gesture. A speaker mount might aim sound toward a seated listener. A simple device can accomplish a great deal with a single well-placed connection.
+Start with what you want the audience to notice. A small metal or acrylic cradle might tilt a sculpture just enough to reveal its underside. A framework or hanger might hold a garment in a particular gesture. A speaker mount might creatively display the components and aim sound toward a seated listener.
 
 ## Project Requirements
 
@@ -26,12 +26,10 @@ At critique, demonstrate the display in use. Explain one change you made during 
 
 <div class="responsive-table-markdown">
 
-| Objective                                                                       | Points |
-| ------------------------------------------------------------------------------- | ------ |
-| Custom design that responds to the specific artwork and moves beyond a pedestal | 25     |
-| Fit, stability, and removal of the artwork without damage                       | 25     |
-| Audience experience demonstrated through placement, testing, and revision       | 20     |
-| Craftsmanship and intentional use of materials, connections, and finish         | 20     |
-| Critique presentation, photographs, and file labeling                           | 10     |
+| Objective                                                               | Points |
+| ----------------------------------------------------------------------- | ------ |
+| Design moves beyond a pedestal                                          | 50     |
+| Craftsmanship and intentional use of materials, connections, and finish | 40     |
+| Critique presentation                                                   | 10     |
 
 </div>
