@@ -1,12 +1,12 @@
 ---
 title: 00.00 CO/RE Portals Syllabus
 date: 2027-01-14T12:00:00-04:00
-lastmod: 2026-12-12T12:18:35-04:00
+lastmod: 2026-12-12T13:16:05-04:00
 ---
 
 ### Course Information
 
-Course Number: CORE 175
+Course Number: CORE 100.05
 
 Department: CORE
 
@@ -18,11 +18,11 @@ Faculty: Jimmy Kuehnle - jkuehnle@cia.edu
 
 Office Hours: Available by appointment. Please email your faculty to schedule a time to meet in person or online outside of class.
 
-Semester: Spring 2026
+Semester: Spring 2027
 
 [Canvas Course Page]()
 
-[Course Website](https://whatmakeart.com/courses/core-portals/2027-spring /)
+[Course Website](https://whatmakeart.com/courses/core-portals/2027-spring/)
 
 ## Course Description
 
@@ -30,16 +30,23 @@ CORE 100 introduces students to a process-based approach to art and design groun
 
 ## Course Goals and Learning Objectives
 
-By the end of this course, students will the opportunity to:
+### CO/RE 100 Learning Objectives
 
-- Develop creative inquiries that explore relationships between physical and virtual spaces, objects, images, and audiences.
-- Apply multiple creative processes to generate and investigate ideas through research, sketching, experimentation, and prototyping.
-- Integrate analog and digital methods to create connections between tangible objects and virtual environments.
-- Experiment with immersive technologies such as real-time visuals, virtual production, augmented reality, and virtual reality to explore spatial and perceptual experiences.
-- Design interactive experiences that consider how audience presence, movement, and participation influence creative outcomes.
-- Refine creative work through iteration by evaluating experiments, incorporating feedback, and responding to unexpected results.
-- Document and reflect on creative processes to identify connections between conceptual intentions, technical decisions, and emerging outcomes.
-- Communicate creative ideas, processes, and outcomes through visual, verbal, and written forms using a shared vocabulary of art and design concepts.
+- Apply a process-based approach to creative inquiry by generating questions, testing ideas, and iterating through making.
+- Investigate a shared topic through drawing, design, and color across analog, digital, and spatial practices, exploring ideas from multiple perspectives.
+- Connect thinking and making through documentation, critique, and reflective writing that communicate the evolution of their creative process.
+  By the end of this course, students will the opportunity to:
+
+### Portals Learning Objectives
+
+- Investigate relationships between physical and virtual spaces through experiments with perception, representation, and interaction.
+- Use drawing, diagramming, and storyboarding to visualize spatial relationships, movement, and interactive experiences.
+- Apply principles of composition, color, light, scale, and perspective to shape the perception of physical and virtual environments.
+- Translate two-dimensional images and three-dimensional forms between physical and digital media to explore changes in meaning and experience.
+- Construct physical and digital prototypes that explore how objects, images, and environments can function as interactive interfaces.
+- Experiment with real-time visuals and immersive technologies, including virtual production, augmented reality, and virtual reality, to develop mixed-reality experiences.
+- Design interactive experiences that respond to audience presence, movement, gestures, or participation.
+- Evaluate and refine interactive experiences through audience testing, peer critique, and reflection on the relationship between creative intentions and audience experiences.
 
 ## Course Organization / Method of Instruction
 
@@ -139,7 +146,7 @@ Projects and assignments must be submitted before the start of class on the due 
 ### Documentation
 
 - Students should maintain regular, on-going and timely documentation of work in progress.
-- Images should be high resolution, well exposed, in focus, and well composed. [Basic Camera Settings](../../../../../photography/basic-camera-settings.md)
+- Images should be high resolution, well exposed, in focus, and well composed. [Basic Camera Settings](../../../../photography/basic-camera-settings.md)
 
 ### File Management
 
