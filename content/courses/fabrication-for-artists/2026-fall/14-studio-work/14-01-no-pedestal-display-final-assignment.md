@@ -1,15 +1,12 @@
 ---
-title: 15.01 No Pedestal Display Final Assignment
-date: 2026-12-11T09:30:00-04:00
-lastmod: 2026-12-12T10:40:19-04:00
+title: 14.01 No Pedestal Display Final Assignment
+date: 2026-12-04T09:30:00-04:00
+lastmod: 2026-12-12T11:14:08-04:00
 ---
 
 ## Assignment Deliverables
 
 1. One completed custom display device. Bring it to final critique with the artwork, installation component, or a suitable stand-in in place.
-2. Three photographs: an overall view showing the display in its setting, a view from the intended audience position, and a detail showing how the device supports or attaches to the work.
-
-Upload the photographs to Canvas as individual images (`.jpg`, `.png`) or one `.pdf`. Label files `YYYY-MM-DD Lastname Firstname No Pedestal Display`. Add a view number to each individual image.
 
 ## Assignment Overview
 
@@ -29,13 +26,12 @@ At critique, demonstrate the display in use. Explain one change you made during 
 
 <div class="responsive-table-markdown">
 
-| Objective                                                                       |  Points |
-| ------------------------------------------------------------------------------- | ------: |
-| Custom design that responds to the specific artwork and moves beyond a pedestal |      25 |
-| Fit, stability, and removal of the artwork without damage                       |      25 |
-| Audience experience demonstrated through placement, testing, and revision       |      20 |
-| Craftsmanship and intentional use of materials, connections, and finish         |      20 |
-| Critique presentation, photographs, and file labeling                           |      10 |
-| **Total**                                                                       | **100** |
+| Objective                                                                       | Points |
+| ------------------------------------------------------------------------------- | ------ |
+| Custom design that responds to the specific artwork and moves beyond a pedestal | 25     |
+| Fit, stability, and removal of the artwork without damage                       | 25     |
+| Audience experience demonstrated through placement, testing, and revision       | 20     |
+| Craftsmanship and intentional use of materials, connections, and finish         | 20     |
+| Critique presentation, photographs, and file labeling                           | 10     |
 
 </div>

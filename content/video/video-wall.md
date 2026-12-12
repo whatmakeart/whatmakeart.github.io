@@ -1,7 +1,7 @@
 ---
 title: Video Wall
 date: 2023-05-23T21:59:40
-lastmod: 2026-10-10T13:13:55-04:00
+lastmod: 2026-12-12T11:08:32-04:00
 ---
 
 Video walls and synced video to multiple monitors or projectors is a common task for video and multimedia [art-installations](../sculpture/art-installations.md). More powerful computers and single board computers like the [Raspberry-Pi](../raspberry-pi/raspberry-pi.md) make this process much easier but it is still complex.
@@ -9,6 +9,12 @@ Video walls and synced video to multiple monitors or projectors is a common task
 ## Video Wall Options
 
 There are commercial solutions available but these are often expensive. With a little bit of experimentation for a specific setup, a much more affordable solution can be created.
+
+### Junkyard Jumbotron
+
+[Junkyard Jumbotron from MIT Media Lab](https://www.media.mit.edu/videos/labcast-52-junkyard-jumbotron/)
+[Junkyard Jumbotron - YouTube](https://www.youtube.com/watch?v=cAUtSVSTbzU)
+[Junkyard Jumbotron - Helper Website](https://jyjt.video/)
 
 ### Commercial Products
 
