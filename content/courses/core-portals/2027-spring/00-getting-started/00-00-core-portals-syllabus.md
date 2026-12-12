@@ -1,7 +1,7 @@
 ---
 title: 00.00 CO/RE Portals Syllabus
 date: 2027-01-14T12:00:00-04:00
-lastmod: 2026-12-12T13:16:05-04:00
+lastmod: 2026-12-12T13:21:49-04:00
 ---
 
 ### Course Information
@@ -136,8 +136,8 @@ A failed experiment that is documented, understood and productively revised is e
 
 You’re required to contribute to all critiques, even if your own project is not complete. Successful crits depend on each student’s generosity in sharing their honest thoughts, opinions and suggestions.
 
-- [How to Critique Art](../../../../../art-faq/how-to-critique-art.md)
-- [Art School Critique No, No's](../../../../../art-faq/art-school-critique-no-nos.md)
+- [How to Critique Art](../../../../art-faq/how-to-critique-art.md)
+- [Art School Critique No, No's](../../../../art-faq/art-school-critique-no-nos.md)
 
 ### Late Work
 
